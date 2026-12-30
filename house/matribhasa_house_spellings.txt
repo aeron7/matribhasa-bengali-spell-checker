@@ -1,0 +1,36 @@
+# Matribhasa house spellings — West Bengal standard
+#
+# One word per line. UTF-8, NFC-normalised.
+# Lines starting with "#" are comments. Blank lines are ignored.
+#
+# This file is the house authority. It OVERRIDES both bundled dictionaries:
+#   - dict/bn_IN.dic does not contain বয়সি
+#   - dict/secondary/bn_BD/bn_BD.dic does not contain বড়ো
+# so neither dictionary on its own can judge the house standard correctly.
+#
+# Seed list only. Extend it as the house standard is settled.
+
+# --- SECTION 1: ACCEPTED — the house form ---------------------------------
+# A checker must treat these as correct even when a dictionary rejects them.
+
+ভালো
+মতো
+জিগ্যেস
+বড়ো
+ছোটো
+বয়সি
+ক’দিন
+হল
+হতো
+কোনও
+ধরনের
+
+# --- SECTION 2: REJECTED — forms the house does not use -------------------
+# These ARE valid Bengali words and both dictionaries accept them. A checker
+# must therefore report them as a HOUSE VIOLATION, not as a misspelling,
+# and point at the Section 1 form instead.
+
+ভাল
+মত
+জিজ্ঞেস
+ছোট

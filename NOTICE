@@ -1,0 +1,86 @@
+NOTICE
+======
+
+This repository redistributes third-party spelling data. Nothing here is
+relicensed. Each component keeps the licence it was published under, and the
+upstream licence texts are shipped with the data they cover.
+
+Retrieval date for every file below: 2026-12-30.
+
+
+1. dict/bn_IN.dic, dict/bn_IN.aff  —  Bengali (India) hunspell dictionary
+---------------------------------------------------------------------------
+Licence: GNU General Public License, version 2 or (at your option) any later
+version (GPL-2.0-or-later).
+
+Licence text as shipped upstream: dict/COPYING
+Upstream copyright notice, verbatim: dict/Copyright.upstream.txt
+Upstream README, verbatim:          dict/README.upstream.txt
+
+Copyright (C) 2002 Dr Abhijit Das
+Copyright (C) 2002 Taneem Ahmed <taneem@eyetap.org>
+Copyright (C) 2008-2010 Jamil Ahmed <itsjamil@gmail.com>
+
+Original word list by Taneem Ahmed, Dr Abhijit Das and the Ankur / bengalinux
+project (<dictionary@bengalinux.org>), published as the GNU Aspell Bengali
+dictionary package, version 0.01.1-1 (2004-08-24).
+Conversion to hunspell by Laszlo Nemeth.
+Affix rules (bn_IN.aff) and the TRY sequence added by Anish Patil
+<apatil@redhat.com> for version 1.0.0.
+
+Packaging origin: Fedora, source package hunspell-bn.
+  Package page: https://packages.fedoraproject.org/pkgs/hunspell-bn/hunspell-bn
+  Source tarball: https://src.fedoraproject.org/repo/pkgs/hunspell-bn/bn_in.1.0.0.tar.gz/6c2d223ea285bd564a9e156af847b9da/bn_in.1.0.0.tar.gz
+  Tarball MD5: 6c2d223ea285bd564a9e156af847b9da (verified on download)
+
+bn_IN.dic and bn_IN.aff are shipped byte-for-byte as they came out of that
+tarball. They have not been reordered, re-encoded or normalised.
+  SHA-256 bn_IN.dic: 20ac07bd1bdf376c97828b6b5c8a2ba7719d67b016c80a046710cd5fdec3f5a6
+  SHA-256 bn_IN.aff: 96c1f7e35cade4b9f116dfd9547c4f9b810c912b2a395ca4d01784462f2f6084
+
+
+2. dict/secondary/bn_BD/  —  Bengali (Bangladesh) hunspell dictionary
+---------------------------------------------------------------------------
+Licence: GNU General Public License, version 2 or (at your option) any later
+version (GPL-2.0-or-later), as shipped in dict/secondary/bn_BD/COPYING.
+
+Copyright 2018 Jacob Thomas, Bengal Creative Media LTD
+(notice carried in the header of bn_BD.aff).
+
+Source: the LibreOffice dictionaries repository, directory bn_BD.
+  https://github.com/LibreOffice/dictionaries/tree/master/bn_BD
+
+bn_BD.dic, bn_BD.aff and COPYING are shipped byte-for-byte as retrieved.
+
+
+3. wordlist/  —  derived word lists
+---------------------------------------------------------------------------
+wordlist/bn_IN.words.txt is derived from dict/bn_IN.dic.
+wordlist/bn_BD.words.txt is derived from dict/secondary/bn_BD/bn_BD.dic.
+
+Being derivatives of GPL-2.0-or-later data, they are distributed under the
+same terms: GPL-2.0-or-later.
+
+Derivation, in full: drop the leading entry-count line; for each remaining
+line take the text before the first "/" (the hunspell affix-flag marker);
+NFC-normalise; sort; deduplicate. No word was added, corrected or removed.
+
+
+4. house/matribhasa_house_spellings.txt
+---------------------------------------------------------------------------
+Original to this repository. It is a short list of orthographic preferences,
+not a derivative of any dictionary. Released under GPL-2.0-or-later so that
+the repository carries a single, consistent licence.
+
+
+5. assets/
+---------------------------------------------------------------------------
+The Matribhasa logo, where present, is the publisher's own mark. All rights
+reserved; it is not covered by the GPL grant above and may not be reused as a
+trade mark.
+
+
+Not included
+---------------------------------------------------------------------------
+No Samsad (Sahitya Samsad) dictionary data of any kind is present in this
+repository. No openly-licensed edition of that work exists.
