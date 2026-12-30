@@ -66,10 +66,10 @@ line take the text before the first "/" (the hunspell affix-flag marker);
 NFC-normalise; sort; deduplicate. No word was added, corrected or removed.
 
 
-4. house/
+4. house-checker/
 ---------------------------------------------------------------------------
-house/PB.txt, house/MB.txt and house/README.md are original to this
-repository. They are short lists of orthographic preferences, not derivatives
+house-checker/PB.md, house-checker/MB.md and house-checker/README.md are
+original to this repository. They are short lists of orthographic preferences, not derivatives
 of any dictionary, and no word from them has been added to the dictionary
 data. Released under GPL-2.0-or-later so that the repository carries a
 single, consistent licence.
