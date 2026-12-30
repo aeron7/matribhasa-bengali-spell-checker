@@ -20,7 +20,7 @@ clearly marked secondary folder for coverage comparison only.
 | `dict/secondary/bn_BD/` | Bangladesh-standard hunspell dictionary. Supplementary. Not the standard this repository represents. |
 | `wordlist/bn_IN.words.txt` | Plain one-word-per-line list extracted from `bn_IN.dic`. **264,747 lines.** |
 | `wordlist/bn_BD.words.txt` | The same treatment applied to `bn_BD.dic`. **80,169 lines.** |
-| `house/matribhasa_house_spellings.txt` | The house standard: accepted forms, and forms the house rejects. |
+| `house/matribhasa_house_spellings.txt` | The house standard: accepted forms, out-of-house forms, and the rules for applying them. |
 | `LICENSE`, `NOTICE` | Licence text and per-file attribution. |
 
 `wordlist/bn_IN.words.txt` is the file intended for hand-editing.
@@ -65,9 +65,9 @@ So the two standards agree on well under a fifth of their combined vocabulary.
 Neither is a superset of the other, and the differences are not only
 orthographic — each holds a large body of words the other simply lacks.
 
-Concrete cases that matter for house style: `bn_IN` has বড়ো, ছোট and ধরনের but
-not বয়সি or কোনও; `bn_BD` has বয়সি and কোনও but not বড়ো, ছোট or ধরনের. This is
-why `house/matribhasa_house_spellings.txt` has to override both.
+Concrete cases that matter for house style: `bn_IN` has বড়ো and রং but not
+বয়সি or কোনও; `bn_BD` has বয়সি and কোনও but not বড়ো or রং. This is why
+`house/matribhasa_house_spellings.txt` has to override both.
 
 
 ## Unicode normalisation — read this before writing a lookup
@@ -106,12 +106,42 @@ membership will bury the real errors under tens of thousands of false
 positives. Use a hunspell engine, or implement the `.aff` rules.
 
 
+## House spellings
+
+A dictionary cannot enforce a house standard. `bn_IN` accepts both ভাল and
+ভালো, both মত and মতো, both বড় and বড়ো — every one of them is a real Bengali
+word. Choosing between them is an editorial decision, and it is made per
+publisher. `house/matribhasa_house_spellings.txt` records the choice for this
+publisher's own imprints: 16 accepted forms, 14 out-of-house forms, and the
+mapping between them.
+
+Two warnings, both of which a checker must respect or it will do more harm
+than good.
+
+**The list is not universal.** Bengali houses disagree with one another. This
+standard writes বড়ো, ছোটো and হত; another established Kolkata house
+writes বড়, ছোট and হতো. Both are right for their own books. Merging the two
+lists, or applying one to the wrong manuscript, corrupts the text. Anyone
+forking this repository should expect to change those entries first.
+
+**Every entry is applied in context, never blindly.** The homographs are the
+trap: মত meaning "opinion" stays মত and only মত meaning "like/as" becomes মতো;
+হত meaning "killed" stays; ভাল meaning "forehead" stays; the formal noun
+জিজ্ঞাসা stays; reduplicated কোনো কোনো stays. Sadhu-bhasha passages, song
+lyrics and quoted older texts are left alone entirely. The file is a list of
+suggestions for a human to judge, not a search-and-replace table.
+
+Measured against the bundled data: `bn_IN` is missing two of the 16 accepted
+forms (বয়সি, কোনও) and `bn_BD` is missing two others (বড়ো, রং), while `bn_IN`
+accepts all 14 of the out-of-house forms. The house file has to override both
+dictionaries in both directions.
+
+
 ## Known limitations
 
 - Coverage of modern vocabulary, technical terms and proper nouns is thin. The
   underlying word list dates from 2004, with affix work in 2014.
-- The dictionary accepts both ভাল and ভালো, both মত and মতো. It cannot enforce a
-  house standard. That is what `house/matribhasa_house_spellings.txt` is for.
+- Neither dictionary can enforce a house standard; see above.
 - `bn_IN.aff` has no prefix rules and no compounding rules.
 - No openly-licensed Samsad (Sahitya Samsad) dictionary data exists, so none is
   included here.
