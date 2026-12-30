@@ -1,4 +1,4 @@
-# Matribhasa house spellings — the publisher's OWN-IMPRINT standard
+# Matribhasa house spellings — West Bengal trade-publishing standard
 #
 # One word per line. UTF-8, NFC-normalised.
 # Lines starting with "#" are comments. Blank lines are ignored.
@@ -6,54 +6,65 @@
 #
 # WARNING 1 — THIS LIST IS NOT UNIVERSAL
 # ---------------------------------------------------------------------------
-# Bengali house standards are set per publisher, and they disagree with each
-# other. This file is the standard for THIS publisher's own imprints. It is
-# not "correct Bengali" and it is not a general-purpose style guide.
+# Bengali house standards are set per publisher, and they disagree with one
+# another. This file records the standard of a Kolkata trade-publishing
+# house, as used for proof and edit work on this list. It is not "correct
+# Bengali" and it is not a general-purpose style guide.
 #
-# Another established Kolkata house differs on exactly three words: it
-# writes বড়, ছোট and হতো where this standard writes বড়ো, ছোটো and হত.
-# Those two lists must never be merged or applied to the wrong book. If you
-# fork this repository for your own house, expect to change these entries
-# first.
+# Other Bengali publishers differ on exactly three words:
+#
+#     this standard        other houses
+#     ---------------      ---------------
+#     বড়                   বড়ো
+#     ছোট                  ছোটো
+#     হতো                  হত
+#
+# Both sets are right for their own books. Do not merge the two, and do not
+# apply one to a manuscript that belongs to the other. If you fork this
+# repository for your own house, expect to change these three entries first.
 #
 #
 # WARNING 2 — APPLY IN CONTEXT, NEVER BLINDLY
 # ---------------------------------------------------------------------------
-# A checker that rewrites these words on sight will corrupt good prose. Every
-# entry below is a suggestion for a human to judge, never an automatic
-# substitution.
+# This is the most important paragraph in the file. A checker that rewrites
+# these words on sight will corrupt good prose. Every entry below is a
+# suggestion for a human to judge, never an automatic substitution.
 #
 # Homographs that must be left alone:
-#   মত   — "opinion" stays মত. Only মত meaning "like / as" becomes মতো.
-#   হত   — "killed, নিহত" stays হত. It is also the accepted house form of the
-#          past habitual, so হত is correct in both senses; it is হতো that is
-#          out of house.
-#   ভাল  — "forehead" stays ভাল. Only ভাল meaning "good" becomes ভালো.
+#
+#   মত    — "opinion" stays মত.
+#           Only মত meaning "like / as" becomes মতো.
+#   হত    — "killed, নিহত" stays হত and must NOT be rewritten to হতো.
+#           Only হত meaning "used to be" becomes হতো.
+#   ভাল   — "forehead" stays ভাল.
+#           Only ভাল meaning "good" becomes ভালো.
 #   জিজ্ঞাসা — the formal noun stays. Only the verb জিজ্ঞেস becomes জিগ্যেস.
-#   কোনো কোনো — the reduplicated form is acceptable and is not changed to কোনও।
 #
 # Whole passages that are exempt:
-#   সাধু-ভাষা passages, song lyrics, and quoted older texts are left entirely
-#   untouched. Follow the book's own apostrophe character rather than
-#   imposing one.
+#
+#   সাধু-ভাষা passages, song lyrics, and quoted older texts are left
+#   entirely untouched. Follow the book's own apostrophe character rather
+#   than imposing one.
+#
+# A checker that rewrites any of the above does more harm than no checker.
 #
 #
 # WARNING 3 — THIS LIST OVERRIDES BOTH BUNDLED DICTIONARIES
 # ---------------------------------------------------------------------------
 # Checked against the word lists in this repository:
 #
-#   dict/bn_IN.dic is missing বয়সি and কোনও
-#   dict/secondary/bn_BD/bn_BD.dic is missing বড়ো and রং
+#   dict/bn_IN.dic is missing বয়সি
+#   dict/secondary/bn_BD/bn_BD.dic is missing ছোট
 #
 # so neither dictionary on its own can judge this standard correctly, and
 # this file must win over both.
 #
-# Worse, bn_IN accepts ALL FOURTEEN of the Section 2 forms. The dictionary
+# Worse, bn_IN accepts every one of the Section 2 forms. The dictionary
 # cannot tell a house variant from a house form; only this file can.
 #
-# ক’দিন, দু-পাশে and দু-ধারে are in neither dictionary, as expected — they
-# carry an apostrophe or a hyphen, so a word-list lookup will split them.
-# A checker must handle them as written forms, not as single tokens.
+# ক’দিন is in neither dictionary, as expected — it carries an apostrophe, so
+# a word-list lookup will split it. A checker must handle it as a written
+# form, not as a single token.
 #
 # Seed list. Extend it as the house standard is settled.
 
@@ -64,19 +75,12 @@
 ভালো
 মতো
 জিগ্যেস
+বড়
+ছোট
 বয়সি
 ক’দিন
 হল
-হত
-বড়ো
-ছোটো
-কোনও
-রং
-সংগীত
-ভয়ংকর
-অলংকার
-দু-পাশে
-দু-ধারে
+হতো
 
 
 # === SECTION 2: OUT OF HOUSE — flag, do not call a misspelling =============
@@ -87,17 +91,12 @@
 ভাল
 মত
 জিজ্ঞেস
+বড়ো
+ছোটো
 বয়সী
 কদিন
 হলো
-হতো
-বড়
-ছোট
-কোনো
-রঙ
-সঙ্গীত
-ভয়ঙ্কর
-অলঙ্কার
+হত
 
 
 # === The mapping, for reference ============================================
@@ -106,14 +105,9 @@
 #   ভাল     -> ভালো        (unless "forehead")
 #   মত      -> মতো         (unless "opinion")
 #   জিজ্ঞেস  -> জিগ্যেস      (জিজ্ঞাসা, the formal noun, stays)
+#   বড়ো     -> বড়
+#   ছোটো    -> ছোট
 #   বয়সী    -> বয়সি
 #   কদিন    -> ক’দিন
 #   হলো     -> হল
-#   হতো     -> হত          (হত meaning "killed" is already correct)
-#   বড়      -> বড়ো
-#   ছোট     -> ছোটো
-#   কোনো    -> কোনও        (reduplicated "কোনো কোনো" stays)
-#   রঙ      -> রং
-#   সঙ্গীত   -> সংগীত
-#   ভয়ঙ্কর   -> ভয়ংকর
-#   অলঙ্কার  -> অলংকার
+#   হত      -> হতো         (unless "killed, নিহত")
