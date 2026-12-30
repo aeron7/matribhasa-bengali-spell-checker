@@ -66,11 +66,13 @@ line take the text before the first "/" (the hunspell affix-flag marker);
 NFC-normalise; sort; deduplicate. No word was added, corrected or removed.
 
 
-4. house/matribhasa_house_spellings.txt
+4. house/
 ---------------------------------------------------------------------------
-Original to this repository. It is a short list of orthographic preferences,
-not a derivative of any dictionary. Released under GPL-2.0-or-later so that
-the repository carries a single, consistent licence.
+house/PB.txt, house/MB.txt and house/README.md are original to this
+repository. They are short lists of orthographic preferences, not derivatives
+of any dictionary, and no word from them has been added to the dictionary
+data. Released under GPL-2.0-or-later so that the repository carries a
+single, consistent licence.
 
 
 5. assets/

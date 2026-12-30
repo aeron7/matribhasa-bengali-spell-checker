@@ -3,8 +3,8 @@
 # Matribhasa Bengali Spell Checker (West Bengal Edition)
 
 Bengali spelling data for checking manuscripts against the **West Bengal
-standard** (`bn_IN`). Data only: dictionaries, word lists and a house-spelling
-list. There is no program in this repository.
+standard** (`bn_IN`). Data only: dictionaries, word lists, and house-spelling
+lists kept separate from them. There is no program in this repository.
 
 West Bengal and Bangladesh are two different written standards. This repository
 represents the West Bengal one. The Bangladesh dictionary is included in a
@@ -20,7 +20,8 @@ clearly marked secondary folder for coverage comparison only.
 | `dict/secondary/bn_BD/` | Bangladesh-standard hunspell dictionary. Supplementary. Not the standard this repository represents. |
 | `wordlist/bn_IN.words.txt` | Plain one-word-per-line list extracted from `bn_IN.dic`. **264,747 lines.** |
 | `wordlist/bn_BD.words.txt` | The same treatment applied to `bn_BD.dic`. **80,169 lines.** |
-| `house/matribhasa_house_spellings.txt` | The house standard: accepted forms, out-of-house forms, and the rules for applying them. |
+| `house/PB.txt`, `house/MB.txt` | Two house standards, as `preferred ← variant` rules. Separate from the dictionary data. |
+| `house/README.md` | How the two differ and how to apply them. |
 | `LICENSE`, `NOTICE` | Licence text and per-file attribution. |
 
 `wordlist/bn_IN.words.txt` is the file intended for hand-editing.
@@ -65,9 +66,11 @@ So the two standards agree on well under a fifth of their combined vocabulary.
 Neither is a superset of the other, and the differences are not only
 orthographic — each holds a large body of words the other simply lacks.
 
-Concrete cases that matter for house style: `bn_IN` has ছোট and বড়ো but not
-বয়সি; `bn_BD` has বয়সি but neither ছোট nor বড়ো. This is why
-`house/matribhasa_house_spellings.txt` has to override both.
+A caution about that gap, from sampling it: the words unique to either side
+are not mostly core vocabulary. A large share are proper nouns and
+transliterations (হেনরিক, ডেনসো on one side, পিএনবি on the other), alongside
+genuine entries the other list lacks — আঁকিতে and উৎরতে in `bn_IN`, সমঝদারি
+and যেমনি in `bn_BD`. Do not read the union as 292,828 useful words.
 
 
 ## Unicode normalisation — read this before writing a lookup
@@ -108,40 +111,25 @@ positives. Use a hunspell engine, or implement the `.aff` rules.
 
 ## House spellings
 
-A dictionary cannot enforce a house standard. `bn_IN` accepts both ভাল and
-ভালো, both মত and মতো, both বড় and বড়ো — every one of them is a real Bengali
-word. Choosing between them is an editorial decision, and it is made per
-publisher. `house/matribhasa_house_spellings.txt` records the standard of a
-Kolkata trade-publishing house: 9 accepted forms, 9 out-of-house forms, and
-the mapping between them.
+The dictionary answers whether a word exists. It cannot tell you which of two
+existing spellings a publisher prefers: `bn_IN` accepts ভাল and ভালো, মত and
+মতো, বড় and বড়ো alike, and all of them are real Bengali. That choice is
+editorial and it is set per house.
 
-| Accepted | ভালো · মতো · জিগ্যেস · বড় · ছোট · বয়সি · ক’দিন · হল · হতো |
-|---|---|
-| **Out of house** | ভাল · মত · জিজ্ঞেস · বড়ো · ছোটো · বয়সী · কদিন · হলো · হত |
+`house/` holds two house standards, **PB** and **MB** — two Bengali
+publishing-house preference sets. They agree on six rules and differ on three
+(বড়/বড়ো, ছোট/ছোটো, হতো/হত); MB rules on seven further words that PB leaves
+open. Neither is an error; each is correct for its own books.
 
-Two warnings, both of which a checker must respect or it will do more harm
-than good.
+They are kept out of `dict/` and `wordlist/` deliberately. Nothing in `house/`
+is mixed into the dictionary data, and the dictionary privileges neither
+standard.
 
-**The list is not universal.** Bengali houses disagree with one another, on
-exactly three words: this standard writes বড়, ছোট and হতো where other houses
-write বড়ো, ছোটো and হত. Both sets are right for their own books. Merging the
-two, or applying one to a manuscript that belongs to the other, corrupts the
-text. Anyone forking this repository should expect to change those three
-entries first.
-
-**Every entry is applied in context, never blindly.** This is the point that
-matters most. The homographs are the trap: মত meaning "opinion" stays মত, and
-only মত meaning "like/as" becomes মতো; হত meaning "killed, নিহত" stays হত and
-must not be rewritten to হতো; ভাল meaning "forehead" stays ভাল; the formal
-noun জিজ্ঞাসা stays. Sadhu-bhasha passages, song lyrics and quoted older texts
-are left alone entirely, and the book's own apostrophe character is kept. The
-file is a list of suggestions for a human to judge, not a search-and-replace
-table. A checker that rewrites any of the above is worse than no checker.
-
-Measured against the bundled data: `bn_IN` is missing বয়সি, `bn_BD` is missing
-ছোট, ক’দিন is in neither (it carries an apostrophe, so a word-list lookup will
-split it), and `bn_IN` accepts all nine out-of-house forms. The house file has
-to override both dictionaries in both directions.
+A checker loads **exactly one** house file per manuscript, chosen by which
+house the book is for, and applies it in context rather than as a
+search-and-replace. Running the wrong file, or applying the rules blindly to
+homographs such as হত meaning "killed", produces confident nonsense. See
+[`house/README.md`](house/README.md) — read it before using these files.
 
 
 ## Known limitations
